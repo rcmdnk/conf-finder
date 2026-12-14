@@ -20,7 +20,7 @@ dev = [
   "pytest-cov >=4.1.0",
   "pytest-xdist >=3.3.1",
   "pytest-benchmark >=4.0.0",
-  "pyproject-pre-commit[ruff] >=0.3.4",
+  "pyproject-pre-commit >=0.6.1",
   "types-pyyaml>=6.0.12.20240917",
 ]
 
@@ -55,6 +55,7 @@ ignore = [
   "FBT001", # Boolean-typed positional argument in function definition
   "FBT002", # Boolean default positional argument in function definition
   "PLC0415", # `import` should be at the top-level of a file
+  "CPY001", # Missing copyright notice at top of file
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -70,15 +71,6 @@ inline-quotes = "single"
 quote-style = "single"
 docstring-code-format = true
 
-[tool.mypy]
-files = ["src/**/*.py"]
-strict = true
-warn_return_any = false
-ignore_missing_imports = true
-scripts_are_modules = true
-install_types = true
-non_interactive = true
-implicit_reexport = true
 
 [tool.numpydoc_validation]
 checks = [

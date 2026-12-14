@@ -241,7 +241,7 @@ class ConfFinder:
             if ext and self.append_ext:
                 file += '.' + ext
             return self.get_default_file(file)
-        file = file_name if file_name else self.conf_name
+        file = file_name or self.conf_name
         if ext:
             file += '.' + ext
         return self.get_default_directory() / file
@@ -277,7 +277,7 @@ class ConfFinder:
                 if (path := self.check_file(d, file)) is not None:
                     return path
             if self.conf_type in ['both', 'dir']:
-                file = file_name if file_name else self.conf_name
+                file = file_name or self.conf_name
                 if ext:
                     file += '.' + ext
                 if (path := self.check_directory(d, file)) is not None:
@@ -330,7 +330,7 @@ class ConfFinder:
             if sys.version_info >= (3, 11):
                 import tomllib
             else:
-                import tomli as tomllib
+                import tomli as tomllib  # ty: ignore[import-not-found]
             with conf_path.open('rb') as f:
                 return tomllib.load(f)
         elif ext in ['yaml', 'yml']:

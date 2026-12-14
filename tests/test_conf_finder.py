@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from conf_finder import ConfFinder
+from conf_finder import EXT, ConfFinder
 
 
 @pytest.fixture
@@ -20,7 +20,7 @@ def git_dir(tmp_path: Path) -> Path:
     (git_dir / '.git' / 'objects').mkdir(parents=True, exist_ok=True)
     (git_dir / '.git' / 'refs').mkdir(parents=True, exist_ok=True)
     (git_dir / '.git' / 'refs').mkdir(parents=True, exist_ok=True)
-    (git_dir / '.git' / 'HEAD').touch()
+    (git_dir / '.git' / 'HEAD').write_text('ref: refs/heads/main\n')
     return git_dir
 
 
@@ -156,7 +156,7 @@ def test_conf_conf_type(
     assert cf.conf() == cf.xdg_config_home() / 'mytool' / 'conf'
     monkeypatch.chdir(tmp_path)
     cf.set_search_dir_list(cf.search_dir_list)
-    types = ['toml', 'yaml', 'json']
+    types: list[EXT] = ['toml', 'yaml', 'json']
     (tmp_path / '.mytool').mkdir(parents=True, exist_ok=True)
     for t in types:
         (tmp_path / f'.mytool.{t}').touch()
@@ -177,7 +177,7 @@ def test_read(
 ) -> None:
     monkeypatch.chdir(tmp_path)
     cf.set_search_dir_list(cf.search_dir_list)
-    types = ['toml', 'yaml', 'json']
+    types: list[EXT] = ['toml', 'yaml', 'json']
     with (tmp_path / '.mytool.toml').open('w') as f:
         f.write("""[toml]
 var1 = 1
